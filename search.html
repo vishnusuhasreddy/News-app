@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search News - NewsHub</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<header class="border-bottom">
+    <nav class="navbar navbar-expand-lg container">
+        <a class="navbar-brand fw-bold fs-3" href="index.html">NewsHub</a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="category.html">Categories</a></li>
+                <li class="nav-item"><a class="nav-link active" href="search.html">Search</a></li>
+                <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<main class="container my-4">
+
+    <h1 class="mb-3">Search News</h1>
+
+    <form id="searchForm" class="mb-4">
+        <div class="input-group">
+            <input type="search" id="searchInput" class="form-control"
+                   placeholder="Enter keywords..."
+                   aria-label="Search news">
+            <button type="submit" class="btn btn-dark">Search</button>
+        </div>
+    </form>
+
+    <h2 class="h4 mb-3" id="resultsHeading">Latest News</h2>
+
+    <div id="results" class="d-grid gap-3" aria-live="polite"></div>
+
+</main>
+
+<footer class="border-top text-center p-3 mt-5">
+    <p class="mb-0">&copy; 2026 NewsHub. All rights reserved.</p>
+</footer>
+
+<script>
+    // Sample articles for Part A testing.
+    // In Part B, these will come from the MySQL database.
+    const articles = [
+        {
+            title: "New Technology Innovations",
+            category: "Technology",
+            summary: "Discover new devices, software and digital innovations."
+        },
+        {
+            title: "Latest Sports News and Match Results",
+            category: "Sports",
+            summary: "Follow cricket, football, tournaments and team updates."
+        },
+        {
+            title: "Education and Campus News",
+            category: "Education",
+            summary: "Read about exams, scholarships and college announcements."
+        },
+        {
+            title: "Health and Wellness Updates",
+            category: "Health",
+            summary: "Explore health research and public wellness information."
+        },
+        {
+            title: "Latest Political Developments",
+            category: "Politics",
+            summary: "Read about policies, elections and government updates."
+        },
+        {
+            title: "Business and Market News",
+            category: "Business",
+            summary: "Explore company updates and economic developments."
+        },
+        {
+            title: "Movies and Entertainment",
+            category: "Entertainment",
+            summary: "Discover film releases, music and entertainment news."
+        },
+        {
+            title: "Science and Space Discoveries",
+            category: "Science",
+            summary: "Explore scientific research and space discoveries."
+        }
+    ];
+
+    const form = document.getElementById("searchForm");
+    const input = document.getElementById("searchInput");
+    const heading = document.getElementById("resultsHeading");
+    const results = document.getElementById("results");
+
+    function displayArticles(query = "") {
+        const term = query.trim().toLowerCase();
+
+        const matches = articles.filter(article =>
+            article.title.toLowerCase().includes(term) ||
+            article.category.toLowerCase().includes(term) ||
+            article.summary.toLowerCase().includes(term)
+        );
+
+        heading.textContent = term
+            ? `Search Results for: "${query.trim()}"`
+            : "Latest News";
+
+        results.replaceChildren();
+
+        if (matches.length === 0) {
+            const message = document.createElement("p");
+            message.className = "alert alert-secondary";
+            message.textContent = "No articles found. Try another keyword.";
+            results.appendChild(message);
+            return;
+        }
+
+        matches.forEach(article => {
+            const card = document.createElement("article");
+            card.className = "row g-3 border rounded p-3 align-items-center";
+
+            const imageColumn = document.createElement("div");
+            imageColumn.className = "col-12 col-md-4";
+
+            const imagePlaceholder = document.createElement("div");
+            imagePlaceholder.className = "bg-light border p-5 text-center";
+            imagePlaceholder.textContent = article.category + " Image";
+
+            imageColumn.appendChild(imagePlaceholder);
+
+            const textColumn = document.createElement("div");
+            textColumn.className = "col-12 col-md-8";
+
+            const title = document.createElement("h3");
+            title.className = "h5";
+            title.textContent = article.title;
+
+            const category = document.createElement("p");
+            category.className = "text-secondary mb-1";
+            category.textContent = "Category: " + article.category;
+
+            const summary = document.createElement("p");
+            summary.textContent = article.summary;
+
+            const link = document.createElement("a");
+            link.href = "article.html";
+            link.className = "btn btn-outline-dark";
+            link.textContent = "Read More";
+
+            textColumn.append(title, category, summary, link);
+            card.append(imageColumn, textColumn);
+            results.appendChild(card);
+        });
+    }
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        displayArticles(input.value);
+    });
+
+    // Show all sample articles when the page first opens.
+    displayArticles();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

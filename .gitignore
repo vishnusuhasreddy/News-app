@@ -1,0 +1,52 @@
+# Environment and local configuration files
+.env
+.env.*
+*.local.php
+config.local.php
+
+# Dependency directories (Composer / Node)
+/vendor/
+/node_modules/
+
+# Logs, temporary files, and caches
+*.log
+error_log
+php_error.log
+*.tmp
+*.temp
+*.bak
+*.cache
+.phpunit.result.cache
+/tmp/
+/cache/
+
+# Database dumps and local database files
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
+
+# IDE and editor directories/files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# OS-generated files (Windows / macOS)
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Archives and build output
+*.zip
+*.tar.gz
+*.rar
+/dist/
+/build/

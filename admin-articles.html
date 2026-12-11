@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Articles - NewsHub</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<!-- Same NewsHub header as the public pages -->
+<header class="border-bottom">
+    <nav class="navbar navbar-expand-lg container">
+        <a class="navbar-brand fw-bold fs-3" href="index.html">NewsHub</a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNav"
+                aria-controls="mainNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="category.html">Categories</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="search.html">Search</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="login.html">Login</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<!-- Admin content -->
+<main class="container-fluid my-4">
+    <div class="row g-0">
+
+        <!-- Admin sidebar -->
+        <aside class="col-12 col-md-3 col-lg-2 border-end p-3">
+            <h2 class="h5 mb-3">NewsHub Admin</h2>
+
+            <nav aria-label="Admin navigation">
+                <ul class="nav nav-pills flex-column gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link text-dark"
+                           href="admin-articles.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active"
+                           href="admin-articles.html">Articles</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark"
+                           href="category.html">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark"
+                           href="index.html">View Website</a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Article table -->
+        <section class="col-12 col-md-9 col-lg-10 p-3 p-md-4">
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <h1 class="h3 mb-0">Manage Articles</h1>
+
+                <a href="article-form.html" class="btn btn-dark">
+                    + Add New Article
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Article Title 1</td>
+                            <td>Technology</td>
+                            <td>
+                                <span class="badge text-bg-success">Published</span>
+                            </td>
+                            <td>
+                                <a href="article-form.html"
+                                   class="btn btn-sm btn-outline-dark">Edit</a>
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-dark">Delete</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td>Article Title 2</td>
+                            <td>Sports</td>
+                            <td>
+                                <span class="badge text-bg-secondary">Draft</span>
+                            </td>
+                            <td>
+                                <a href="article-form.html"
+                                   class="btn btn-sm btn-outline-dark">Edit</a>
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-dark">Delete</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>3</td>
+                            <td>Article Title 3</td>
+                            <td>Education</td>
+                            <td>
+                                <span class="badge text-bg-success">Published</span>
+                            </td>
+                            <td>
+                                <a href="article-form.html"
+                                   class="btn btn-sm btn-outline-dark">Edit</a>
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-dark">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <nav aria-label="Pagination">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#">Previous</a>
+                    </li>
+                    <li class="page-item active">
+                        <a class="page-link" href="#">1</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">2</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Next</a>
+                    </li>
+                </ul>
+            </nav>
+
+        </section>
+    </div>
+</main>
+
+<footer class="border-top text-center p-3 mt-4">
+    <p class="mb-0">&copy; 2026 NewsHub. All rights reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
